@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAVOR — Mercado Gourmet & Consejos Culinarios</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #12100e;
+            --bg-card: #1c1815;
+            --accent-warm: #e07a5f;
+            --accent-gold: #f2cc8f;
+            --text-light: #f4f1de;
+            --text-muted: #abb2a9;
+            --border-color: rgba(242, 204, 143, 0.15);
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(18, 16, 14, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.8rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-warm);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 5rem 1.5rem 3rem;
+            text-align: center;
+            background: radial-gradient(circle at top, rgba(224, 122, 95, 0.12) 0%, rgba(18, 16, 14, 1) 75%);
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.2rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin: 4rem 0 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        /* GRID TIENDA */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-body h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+        }
+
+        .btn {
+            background: var(--accent-warm);
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #c86348;
+        }
+
+        /* SECCIÓN CONSEJOS */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--accent-gold);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-card h4 {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0a0908;
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .socials a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .socials a:hover {
+            border-color: var(--accent-warm);
+            color: var(--accent-warm);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">SAVOR</a>
+        <nav>
+            <a href="#tienda">Productos</a>
+            <a href="#consejos">Consejos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Sabores Artesanales & Alta Gastronomía</h1>
+        <p>Ingredientes seleccionados con pasión, listos para elevar tus recetas al siguiente nivel.</p>
+    </section>
+
+    <main class="container">
+        
+        <!-- SECCIÓN TIENDA -->
+        <h2 class="section-title" id="tienda">Nuestros Productos Gourmet</h2>
+        <p class="section-subtitle">Haz tu pedido directo a nuestro WhatsApp y recibe en la puerta de tu hogar.</p>
+
+        <div class="grid">
+
+            <!-- PRODUCTO 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80" alt="Aceite de Oliva Extra Virgen">
+                <div class="card-body">
+                    <h3>Aceite de Oliva Extra Virgen (500ml)</h3>
+                    <p>Prensado en frío de olivas seleccionadas con notas herbáceas y picor suave al final.</p>
+                    <div class="card-footer">
+                        <span class="price">$24.00 USD</span>
+                        <a href="https://wa.me/15550192834?text=Hola,%20quiero%20pedir%20Aceite%20de%20Oliva%20Extra%20Virgen" class="btn" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Pan de Masa Madre">
+                <div class="card-body">
+                    <h3>Pan de Masa Madre de Centeno</h3>
+                    <p>Fermentado lentamente por 36 horas. Cúmulo de miga esponjosa y corteza crujiente.</p>
+                    <div class="card-footer">
+                        <span class="price">$9.50 USD</span>
+                        <a href="https://wa.me/15550192834?text=Hola,%20quiero%20pedir%20Pan%20de%20Masa%20Madre" class="btn" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80" alt="Queso Parmesano">
+                <div class="card-body">
+                    <h3>Queso Parmigiano Reggiano (300g)</h3>
+                    <p>Madurado por 24 meses. Textura granulosa intensa y sabor umami inigualable.</p>
+                    <div class="card-footer">
+                        <span class="price">$18.50 USD</span>
+                        <a href="https://wa.me/15550192834?text=Hola,%20quiero%20pedir%20Queso%20Parmesano" class="btn" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCTO 4 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Café de Especialidad">
+                <div class="card-body">
+                    <h3>Café de Especialidad Grano (250g)</h3>
+                    <p>Tueste medio con notas de avellana, chocolate oscuro y caramelo silvestre.</p>
+                    <div class="card-footer">
+                        <span class="price">$15.00 USD</span>
+                        <a href="https://wa.me/15550192834?text=Hola,%20quiero%20pedir%20Café%20de%20Especialidad" class="btn" target="_blank">Pedir</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SECCIÓN CONSEJOS -->
+        <h2 class="section-title" id="consejos">Consejos Culinarios de la Casa</h2>
+        <p class="section-subtitle">Tips sencillos de chefs profesionales para perfeccionar tus comidas.</p>
+
+        <div class="tips-grid">
+
+            <div class="tip-card">
+                <h4>1. El Secreto del Aceite de Oliva</h4>
+                <p>Nunca uses un aceite extra virgen prensado en frío para freír a altas temperaturas. Reserva el mejor aceite para finalizar platillos en crudo, pastas o ensaladas.</p>
+            </div>
+
+            <div class="tip-card">
+                <h4>2. Conservar el Pan Artesanal</h4>
+                <p>Guarda tu pan de masa madre envuelto en un paño de tela a temperatura ambiente. Si deseas conservarlo por semanas, córtalo en rebanadas y congélalo directamente.</p>
+            </div>
+
+            <div class="tip-card">
+                <h4>3. Rallar Queso Maduro</h4>
+                <p>Ralla siempre el queso justo antes de servirlo. El parmesano pre-rallado pierde rápidamente sus aceites aromáticos esenciales al entrar en contacto con el aire.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contacto">
+        <div class="footer-logo">SAVOR</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">☎️ Pedidos y Atención: <strong>+1 (555) 019-2834</strong> | ✉️ contacto@savor-gourmet.com</p>
+        
+        <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok Culinario</a>
+            <a href="#">WhatsApp Directo</a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 SAVOR Gourmet Store. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>
